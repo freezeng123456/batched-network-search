@@ -1,0 +1,8 @@
+C2 optimum 1.520186134813 1.520186134814
+C3 rule 1.589941073395 1.589941073396
+three-stage mark cutoffs [1.34193387408 +/- 3.54e-12] [1.58994107340 +/- 5.01e-12]
+group fractions [0.736277783923 +/- 3.84e-13] [0.667237391394 +/- 5.69e-13]
+scaled mean gain [0.044864170313 +/- 8.87e-13]
+probability of exact visit [0.304037226963 +/- 4.01e-13] [0.317988214679 +/- 2.01e-13]
+absolute hit probability gain [0.013950987716 +/- 6.01e-13]
+proportional mean gap reduction [0.037681821839 +/- 8.91e-13]

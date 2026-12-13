@@ -1,0 +1,35 @@
+{
+  "edges": [
+    [
+      0,
+      1,
+      4
+    ],
+    [
+      1,
+      2,
+      7
+    ],
+    [
+      2,
+      0,
+      9
+    ],
+    [
+      0,
+      3,
+      3
+    ],
+    [
+      1,
+      4,
+      5
+    ],
+    [
+      2,
+      5,
+      12
+    ]
+  ],
+  "reason": "A triangular core offers alternate routes between three junctions. Three pendant arms split the remaining half of the length unevenly, with a fourfold range."
+}

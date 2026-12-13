@@ -1,0 +1,15 @@
+# Review of the near-critical cube bound
+
+I found no gap in [PATCHES](PATCHES.md) for the stated torus model. The extension assumes the same centered Gaussian regularity and uniform chart bounds. The lemma concerns the prior. An adaptive posterior need not admit the shift.
+
+* For the bump operator \(G e_i=g_i\), Sobolev scaling gives \(\|G\|^2\le\sum_i\|g_i\|_{\mathcal H}^2=O(1)\). Apply \((I-\epsilon GG^*)^{1/2}\) to the feature vectors for small fixed \(\epsilon\). This changes finitely many Gaussian coordinates, preserving path regularity. The residual determines the previous indicators and the inner Hessian. Conditioning on the global oscillation event would invalidate the argument. Dropping it inside each summand works.
+* For nearest distances in \([R,2R)\), take \(c\le1/16\), \(R\ge4\sqrt m\,s/c\) and grid mesh \(cR/(4\sqrt m)\). Assign each center once. Its entire cube fits and the outer bump misses every previous cube. Take a fixed cap on \(R\) below chart margin, charging the remaining far region a finite cover. Coarse scales exceeding the fit radius have deterministically bounded counts.
+* Enlarging the rotated rectangle by a cube diameter controls its volume even for very thin sides. With \(t=l_i/u\), each product factor \((1+(A+j+1)/t)\min(1,CAt)\le1+CA(A+j+1)\). Thus \(\|M\|_k\le Ck(\log T)^{4m+1}\) for \(k=\lceil\log T\rceil\). Markov leaves \((C/\log^2 T)^k\) per scale.
+
+## Consequence across infinitely many scales
+
+Let \(M_s\) use threshold \(b(s)s^{1+\alpha}\), with \(b(s)=(1+\log(1/s))^2\). For dyadic \(h\) small, PATCHES with \(T=1/h\) controls \(s\ge h\). Also bound the Hessian sup norm by \(Cb(h)\) and oscillation across an \(h\)-cube by \(Cb(h)h^\alpha\). Outside additional probability \(O(b(h)^m h^{\alpha/2})\), every \(h\)-witness has least Hessian singular value above \(h^{\alpha/2}\). Indeed on a mesh of step \(h^{1+\alpha}\), failure forces gradient at most \(Cb(h)h^{1+\alpha}\) and least singular value below \(2h^{\alpha/2}\). The joint gradient and symmetric Hessian jet is uniformly nondegenerate by compactly supported linear and quadratic test functions. Given gradient and traceless Hessian, the scalar identity component has bounded density, with at most \(m\) bad intervals. Union bound gives the estimate.
+
+Every finer witness is an \(h\)-witness. Freezing the Hessian there and integrating along a segment gives a lower Lipschitz bound \(h^{\alpha/2}/2\) on the gradient in its \(h\)-cube. Two \(s\)-witnesses there lie within \(4 b(s)s^{1+\alpha}h^{-\alpha/2}=O(s)\), hence only boundedly many descendants count per scale. Thus \(\Pr(\sup_s M_s>x)\le C\exp(-c x^{1/(4m+4)})\), also bounding the number of distinct critical points. Removing logarithms from the regret still requires a policy argument.
+
+The exact critical-point results of [Gass and Stecconi, Thm. 1.2](https://arxiv.org/pdf/2305.17586#page=3) and [Ancona and Letendre, Thm. 1.10](https://arxiv.org/pdf/2307.10659#page=6) assume \(C^{p+1}\) and \(C^{2p}\) paths respectively for moment \(p\). Neither supplies this uniform near-zero estimate at fixed \(2<\nu<3\). The search does not establish priority.

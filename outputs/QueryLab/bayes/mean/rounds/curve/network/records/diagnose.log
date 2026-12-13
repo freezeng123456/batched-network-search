@@ -1,0 +1,6 @@
+star local coefficient 0.8397206142824704
+100 {'first': np.float64(1.466722034685369), 'S_over_A': np.float64(1.1470467801238984), 'local_proxy': np.float64(1.1470467801238982), 'observed': np.float64(1.6364316648672208), 'rec': np.float64(1.0689892359126385)}
+200 {'first': np.float64(1.3904681698575385), 'S_over_A': np.float64(1.0648457313951807), 'local_proxy': np.float64(1.064845731395181), 'observed': np.float64(0.9960549895469539), 'rec': np.float64(0.9940221897891585)}
+held local coefficient 0.8664324771602612
+100 {'first': np.float64(1.13085384044989), 'S_over_A': np.float64(1.0438080756624804), 'local_proxy': np.float64(1.0438080756624801), 'observed': np.float64(1.1549446260644356), 'rec': np.float64(1.0017263106315306)}
+200 {'first': np.float64(1.23483430064344), 'S_over_A': np.float64(1.0304252149828788), 'local_proxy': np.float64(1.0304252149828788), 'observed': np.float64(1.1110044610201604), 'rec': np.float64(1.003344168564724)}

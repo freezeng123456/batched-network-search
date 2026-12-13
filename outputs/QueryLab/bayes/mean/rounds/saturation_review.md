@@ -1,0 +1,11 @@
+# Independent check of the batch threshold
+
+The three cases in [SATURATION](SATURATION.md) survive for fixed \(d,\nu,R\) in the stated model. At equality this proves a strict liminf gap. It gives neither convergence nor the optimal constant.
+
+**Pilot correction.** Choose the first \(j\le R-2\) with \(a_j>1/(2\nu)\) *before* choosing \((2\nu a_j)^{-1}<\omega<1\). Using \(a_{R-2}\) and then stopping early can fail. For \(d=2,\nu=2.5,R=4,\omega=.8\), \(\omega a_2=.24>.2\) but \(\omega a_1=6/35<.2\). Run the first \(j\) fits of UPPER with \(j+1\) rounds. Their deterministic caps fit within \(T^\omega\) after logarithmic thinning. The same pilot gives the converse analyst an \(o_P(h)\) anchor with extra rounds allowed. Mere consistency would be insufficient.
+
+**Cost and tails.** Reserve the full pilot cap even on abandonment. Run the \(\lfloor\eta T\rfloor\) backup in parallel, ignoring its data for main decisions. Split the balance between stencil and placement. The backup bounds the combined normalized loss in some \(L^{1+\delta}\) uniformly in stencil accuracy at fixed \(\eta\). This justifies horizon, stencil accuracy, removal of clipping, then vanishing backup fraction.
+
+**Equality.** Stop before an over-budget early batch. The truncated policy reproduces the penultimate list on the small-budget branch. On \(E\), Markov applied to (2) at \(2Kh\) controls that list. All early locations are already fixed before batch \(s\), so their fraction near \(X\) vanishes at every fixed radius multiple. Withhold final readings. For every fixed small augmentation, \(w-X=o_P(h)\). Hence either scarce local probes or wasted distant probes occur on regular curvature with probability at least \(p/2\). The inner visits counted by \(q\) and the wasted distant probes are disjoint even with repeats.
+
+Choose \(K,\zeta\), then \(\epsilon,\delta\), then precision slack and \(K'\), before shrinking augmentation and list slack. The two transcript tests give a common positive increment independent of those last slacks. Apply clipped quantization with transcript indicators only, exhaust spectra at fixed augmentation, then send the slacks to zero. No conditional Gaussianity on \(E\) or uniform tightness as augmentation vanishes is needed.

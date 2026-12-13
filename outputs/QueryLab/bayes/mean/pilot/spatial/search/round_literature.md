@@ -1,0 +1,17 @@
+# What is already known about rounds of search
+
+The hitting objective, optimal last batch, and iterated-logarithm filtering cost all have precedents. Among the papers checked, I found no result giving the candidate exact \(R\)-batch limit \(c_R/L\) or its strict increments for a single stationary exponential covariance on expanding finite sets. Priority remains open.
+
+## Closest overlap
+
+- [Lizotte et al., “Sampling strategies,” p. 3](https://citeseerx.ist.psu.edu/document?doi=a317b2874114eacae40a97ef9a4c0bed42f20be1&repid=rep1&type=pdf#page=3) explicitly describe maximizing the eventual probability of sampling the GP maximum by finite-horizon lookahead. [Fromer et al., qPO, Eqs. 3–6](https://arxiv.org/pdf/2410.06333#page=6) optimize inclusion in **one** batch by summing posterior optimality probabilities. For the noisy last batch, rank unvisited sites by posterior probability of winning against **all** sites, including visited competitors. Earlier batches also change the value of later observations.
+- [Goyal & Saks, Thm. 1.1 and §4](https://theoryofcomputing.org/articles/v006a006/v006a006.pdf) prove \(\Omega(n\log^{\circ R}n)\) for noisy OR with independent flips and fixed \(R\). [Agarwal et al., Thms. 1 and 4](https://proceedings.mlr.press/v65/agarwal17c/agarwal17c.pdf) give \(\Theta_R(n\Delta^{-2}\log^{\circ R}n)\) for identifying one best repeatable coin at fixed confidence and known gap \(0<\Delta<1/2\). These are query costs for a decision.
+- [Cohen-Addad, Mallmann-Trenn & Mathieu, Thms. 2.1–2.2 and Lemma 2.8](https://arxiv.org/pdf/1806.08182#page=16) give a particularly close lower-bound mechanism. The winner always reads as best, and each inferior item imitates it with probability \(1/3\) per query. Their proof tracks indistinguishable survivors across rounds. Thms. 2.9–2.10 concern recovering **all** items above a threshold. The distinguishing task here is realizing false positives by one fixed iid additive law and translating their cost into a gap in visitation performance under a hard budget.
+
+## Boundaries of comparison
+
+- [Jiang et al., Thm. 1](https://proceedings.neurips.cc/paper/2018/file/a7aeed74714116f3b292a982238f83d2-Paper.pdf) exhibit a sequential-to-batched ratio \(\Omega(m/\log T)\) for expected binary target count with batch size \(m\), budget \(T\), and a tree-encoded prior. [Malloy et al., Thms. 7 and 10](https://nowak.ece.wisc.edu/searchpops.pdf) compare sequential likelihood tests with fixed per-population sampling for rare-population identification.
+- [Wüthrich et al., Cor. 1 and Lemma 1](https://proceedings.neurips.cc/paper_files/paper/2021/file/3cec07e9ba5f5bb252d13f5f431e4bbb-Paper.pdf) bound normalized noiseless Bayesian simple regret. Even for iid normals and \(N=kL\), this regret tends to zero while hit probability stays \(1/L\). [Li & Scarlett, Thm. 3](https://proceedings.mlr.press/v151/li22a/li22a.pdf) lower-bound cumulative regret over RKHS balls with batch sizes fixed in advance.
+- [Zhang & Frazier, Lemma 1 and Thm. 1](https://arxiv.org/pdf/2107.11911) give a related many-arm relaxation for additive rewards with per-period budgets. The key step requiring its own proof here is converting the global extreme event to local additive rewards uniformly over adaptive policies.
+
+**Scope check.** A construction at sparse \(b=\sqrt{2\log k}\) establishes a subsequence obstruction. State the noise law, moment requirements, loss metric, and quantifiers over clouds explicitly. Such a witness alone gives neither a universal heavy-tail result nor an all-horizon matching rate.
