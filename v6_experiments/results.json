@@ -1,0 +1,755 @@
+{
+  "status": "PASSED",
+  "single_thread_blas": true,
+  "total_time_s": 6.9406,
+  "test_1_multi_topology_stress": {
+    "road_tree_2000": {
+      "num_nodes": 2000,
+      "num_edges": 2239,
+      "quadrature_mode": "kernel_sum",
+      "solver_backend": "splu_MMD_AT_PLUS_A",
+      "spectrum_time_s": 0.0314,
+      "selection_time_s": 2.0596,
+      "total_time_s": 2.2795,
+      "peak_mem_mb": 18.42,
+      "dense_nxn_equiv_mb": 30.52,
+      "dense_nxn_count": 0,
+      "max_lanczos_rel_residual": 2.339020262252357e-15,
+      "batch_size": 16,
+      "greedy_kg_oos": 0.32363,
+      "final_kg_oos": 0.32363,
+      "swaps_accepted": 0
+    },
+    "grid_45x45_2025": {
+      "num_nodes": 2025,
+      "num_edges": 3960,
+      "quadrature_mode": "hyperparameter_marginalization",
+      "solver_backend": "splu_MMD_AT_PLUS_A",
+      "spectrum_time_s": 0.0277,
+      "selection_time_s": 2.5613,
+      "total_time_s": 2.7789,
+      "peak_mem_mb": 22.41,
+      "dense_nxn_equiv_mb": 31.29,
+      "dense_nxn_count": 0,
+      "max_lanczos_rel_residual": 1.8757798275117192e-15,
+      "batch_size": 16,
+      "greedy_kg_oos": 1.076096,
+      "final_kg_oos": 1.079147,
+      "swaps_accepted": 2
+    },
+    "pcg_fallback_high_connectivity": {
+      "num_nodes": 240,
+      "average_degree": 18.0,
+      "backend": "pcg",
+      "max_lanczos_rel_residual": 3.243662257554018e-13,
+      "pcg_vs_lu_rel_diff": 2.7314089239893476e-13
+    }
+  },
+  "test_2_dimensional_homogeneity_c10": {
+    "scale_factor_c": 10.0,
+    "L0_ratio_err": 1.7763568394002505e-15,
+    "eigval_max_abs_diff": 9.71445146547012e-17,
+    "reff_pairwise_ratio_err": 4.671818487622659e-13,
+    "reff_woodbury_ratio_err": 2.859934511434403e-13,
+    "woodbury_vs_fresh_err": 0.0,
+    "batch_exact_match": true,
+    "selected_nodes": [
+      63,
+      460,
+      127,
+      392,
+      469,
+      295,
+      323,
+      156
+    ]
+  },
+  "test_3_large_kappa_and_bimodal_synergy": {
+    "large_kappa_tilde": 5.0,
+    "tail_comparison": {
+      "sgs": {
+        "neighbor_rho_rel_err": 0.003380873903504386,
+        "neighbor_cond_var_rel_err": 0.0004975953454067765
+      },
+      "chebyshev": {
+        "neighbor_rho_rel_err": 0.10109110273155049,
+        "neighbor_cond_var_rel_err": 0.10885981252824756
+      },
+      "diagonal": {
+        "neighbor_rho_rel_err": 0.9448027253207487,
+        "neighbor_cond_var_rel_err": 0.03354062951506381
+      }
+    },
+    "sgs_batch_adjacent_pairs": 0,
+    "bimodal_synergy_supermodularity": {
+      "kg_a1": 0.01609,
+      "kg_b1": 0.01609,
+      "kg_pair1": 0.21952,
+      "kg_a2": 0.01454,
+      "kg_b2": 0.01454,
+      "kg_pair2": 0.21257
+    },
+    "bimodal_synergy_selection": {
+      "v61_batch": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "celf_batch": [
+        0,
+        2,
+        4,
+        5
+      ],
+      "v61_kg_oos": 0.5877,
+      "celf_kg_oos": 0.37269,
+      "swaps_accepted_case1": 0,
+      "swaps_accepted_case2": 0,
+      "swap_in_sample_strictly_monotonic": true,
+      "swap_oos_net_gain_nonnegative": true
+    }
+  },
+  "frozen_v6_checks": [
+    {
+      "name": "frozen_v6_assert_L265",
+      "category": "frozen_v6_threshold",
+      "threshold": "guard_stats[\"dense_nxn_count\"] == 0",
+      "actual": true,
+      "passed": true,
+      "detail": "road_tree_2000: detected dense NxN allocation"
+    },
+    {
+      "name": "frozen_v6_assert_L266",
+      "category": "frozen_v6_threshold",
+      "threshold": "guard_stats[\"peak_mem_mb\"] < 0.85 * dense_nxn_mb",
+      "actual": true,
+      "passed": true,
+      "detail": "road_tree_2000: peak memory 18.42 MB too high vs NxN=30.52 MB"
+    },
+    {
+      "name": "frozen_v6_assert_L269",
+      "category": "frozen_v6_threshold",
+      "threshold": "spec.max_relative_residual < 1e-10",
+      "actual": true,
+      "passed": true,
+      "detail": "road_tree_2000: Lanczos residual 2.339020262252357e-15"
+    },
+    {
+      "name": "frozen_v6_assert_L270",
+      "category": "frozen_v6_threshold",
+      "threshold": "spec.si_solver.backend == \"splu_MMD_AT_PLUS_A\"",
+      "actual": true,
+      "passed": true,
+      "detail": "road_tree_2000: expected MMD_AT_PLUS_A"
+    },
+    {
+      "name": "frozen_v6_assert_L271",
+      "category": "frozen_v6_threshold",
+      "threshold": "t_select < 5.0",
+      "actual": true,
+      "passed": true,
+      "detail": "road_tree_2000: single-round selection too slow (2.06s)"
+    },
+    {
+      "name": "frozen_v6_assert_L272",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.selected_nodes is not None and len(res.selected_nodes) == 16",
+      "actual": true,
+      "passed": true,
+      "detail": "res.selected_nodes is not None and len(res.selected_nodes) == 16"
+    },
+    {
+      "name": "frozen_v6_assert_L273",
+      "category": "frozen_v6_threshold",
+      "threshold": "len(set(res.selected_nodes)) == 16",
+      "actual": true,
+      "passed": true,
+      "detail": "len(set(res.selected_nodes)) == 16"
+    },
+    {
+      "name": "frozen_v6_assert_L277",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.final_kg_in >= res.greedy_kg_in - 1e-12",
+      "actual": true,
+      "passed": true,
+      "detail": "res.final_kg_in >= res.greedy_kg_in - 1e-12"
+    },
+    {
+      "name": "frozen_v6_assert_L278",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.final_kg_oos >= res.greedy_kg_oos - 1e-12",
+      "actual": true,
+      "passed": true,
+      "detail": "res.final_kg_oos >= res.greedy_kg_oos - 1e-12"
+    },
+    {
+      "name": "frozen_v6_assert_L279",
+      "category": "frozen_v6_threshold",
+      "threshold": "R_pair.shape == (64, len(obs_idx)) and np.all(R_pair >= 0.0)",
+      "actual": true,
+      "passed": true,
+      "detail": "R_pair.shape == (64, len(obs_idx)) and np.all(R_pair >= 0.0)"
+    },
+    {
+      "name": "frozen_v6_assert_L280",
+      "category": "frozen_v6_threshold",
+      "threshold": "R_set_after.shape == (64,) and np.all(R_set_after >= 0.0)",
+      "actual": true,
+      "passed": true,
+      "detail": "R_set_after.shape == (64,) and np.all(R_set_after >= 0.0)"
+    },
+    {
+      "name": "frozen_v6_assert_L265",
+      "category": "frozen_v6_threshold",
+      "threshold": "guard_stats[\"dense_nxn_count\"] == 0",
+      "actual": true,
+      "passed": true,
+      "detail": "grid_45x45_2025: detected dense NxN allocation"
+    },
+    {
+      "name": "frozen_v6_assert_L266",
+      "category": "frozen_v6_threshold",
+      "threshold": "guard_stats[\"peak_mem_mb\"] < 0.85 * dense_nxn_mb",
+      "actual": true,
+      "passed": true,
+      "detail": "grid_45x45_2025: peak memory 22.41 MB too high vs NxN=31.29 MB"
+    },
+    {
+      "name": "frozen_v6_assert_L269",
+      "category": "frozen_v6_threshold",
+      "threshold": "spec.max_relative_residual < 1e-10",
+      "actual": true,
+      "passed": true,
+      "detail": "grid_45x45_2025: Lanczos residual 1.8757798275117192e-15"
+    },
+    {
+      "name": "frozen_v6_assert_L270",
+      "category": "frozen_v6_threshold",
+      "threshold": "spec.si_solver.backend == \"splu_MMD_AT_PLUS_A\"",
+      "actual": true,
+      "passed": true,
+      "detail": "grid_45x45_2025: expected MMD_AT_PLUS_A"
+    },
+    {
+      "name": "frozen_v6_assert_L271",
+      "category": "frozen_v6_threshold",
+      "threshold": "t_select < 5.0",
+      "actual": true,
+      "passed": true,
+      "detail": "grid_45x45_2025: single-round selection too slow (2.56s)"
+    },
+    {
+      "name": "frozen_v6_assert_L272",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.selected_nodes is not None and len(res.selected_nodes) == 16",
+      "actual": true,
+      "passed": true,
+      "detail": "res.selected_nodes is not None and len(res.selected_nodes) == 16"
+    },
+    {
+      "name": "frozen_v6_assert_L273",
+      "category": "frozen_v6_threshold",
+      "threshold": "len(set(res.selected_nodes)) == 16",
+      "actual": true,
+      "passed": true,
+      "detail": "len(set(res.selected_nodes)) == 16"
+    },
+    {
+      "name": "frozen_v6_assert_L275",
+      "category": "frozen_v6_threshold",
+      "threshold": "rec.kg_in_after > rec.kg_in_before",
+      "actual": true,
+      "passed": true,
+      "detail": "grid_45x45_2025: 1-Swap not strictly monotonic in-sample"
+    },
+    {
+      "name": "frozen_v6_assert_L276",
+      "category": "frozen_v6_threshold",
+      "threshold": "rec.kg_oos_after > rec.kg_oos_before",
+      "actual": true,
+      "passed": true,
+      "detail": "grid_45x45_2025: 1-Swap OOS gain not strictly positive"
+    },
+    {
+      "name": "frozen_v6_assert_L275",
+      "category": "frozen_v6_threshold",
+      "threshold": "rec.kg_in_after > rec.kg_in_before",
+      "actual": true,
+      "passed": true,
+      "detail": "grid_45x45_2025: 1-Swap not strictly monotonic in-sample"
+    },
+    {
+      "name": "frozen_v6_assert_L276",
+      "category": "frozen_v6_threshold",
+      "threshold": "rec.kg_oos_after > rec.kg_oos_before",
+      "actual": true,
+      "passed": true,
+      "detail": "grid_45x45_2025: 1-Swap OOS gain not strictly positive"
+    },
+    {
+      "name": "frozen_v6_assert_L277",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.final_kg_in >= res.greedy_kg_in - 1e-12",
+      "actual": true,
+      "passed": true,
+      "detail": "res.final_kg_in >= res.greedy_kg_in - 1e-12"
+    },
+    {
+      "name": "frozen_v6_assert_L278",
+      "category": "frozen_v6_threshold",
+      "threshold": "res.final_kg_oos >= res.greedy_kg_oos - 1e-12",
+      "actual": true,
+      "passed": true,
+      "detail": "res.final_kg_oos >= res.greedy_kg_oos - 1e-12"
+    },
+    {
+      "name": "frozen_v6_assert_L279",
+      "category": "frozen_v6_threshold",
+      "threshold": "R_pair.shape == (64, len(obs_idx)) and np.all(R_pair >= 0.0)",
+      "actual": true,
+      "passed": true,
+      "detail": "R_pair.shape == (64, len(obs_idx)) and np.all(R_pair >= 0.0)"
+    },
+    {
+      "name": "frozen_v6_assert_L280",
+      "category": "frozen_v6_threshold",
+      "threshold": "R_set_after.shape == (64,) and np.all(R_set_after >= 0.0)",
+      "actual": true,
+      "passed": true,
+      "detail": "R_set_after.shape == (64,) and np.all(R_set_after >= 0.0)"
+    },
+    {
+      "name": "frozen_v6_assert_L302",
+      "category": "frozen_v6_threshold",
+      "threshold": "spec_pcg.si_solver.backend == \"pcg\"",
+      "actual": true,
+      "passed": true,
+      "detail": "Expected PCG fallback, got pcg"
+    },
+    {
+      "name": "frozen_v6_assert_L303",
+      "category": "frozen_v6_threshold",
+      "threshold": "spec_pcg.max_relative_residual < 1e-9",
+      "actual": true,
+      "passed": true,
+      "detail": "PCG Lanczos residual too high: 3.243662257554018e-13"
+    },
+    {
+      "name": "frozen_v6_assert_L310",
+      "category": "frozen_v6_threshold",
+      "threshold": "rel_diff_pcg < 1e-10",
+      "actual": true,
+      "passed": true,
+      "detail": "PCG vs LU mismatch: 2.7314089239893476e-13"
+    },
+    {
+      "name": "frozen_v6_assert_L337",
+      "category": "frozen_v6_threshold",
+      "threshold": "l0_ratio_err < 1e-12",
+      "actual": true,
+      "passed": true,
+      "detail": "L0 ratio error: 1.7763568394002505e-15"
+    },
+    {
+      "name": "frozen_v6_assert_L338",
+      "category": "frozen_v6_threshold",
+      "threshold": "eigval_max_diff < 1e-10",
+      "actual": true,
+      "passed": true,
+      "detail": "Dimensionless eigenvalue diff 9.71445146547012e-17 >= 1e-10"
+    },
+    {
+      "name": "frozen_v6_assert_L367",
+      "category": "frozen_v6_threshold",
+      "threshold": "pair_ratio_err < 1e-9",
+      "actual": true,
+      "passed": true,
+      "detail": "Pairwise R_eff ratio error 4.671818487622659e-13 >= 1e-9"
+    },
+    {
+      "name": "frozen_v6_assert_L376",
+      "category": "frozen_v6_threshold",
+      "threshold": "woodbury_ratio_err < 1e-9",
+      "actual": true,
+      "passed": true,
+      "detail": "Woodbury R_eff ratio error 2.859934511434403e-13 >= 1e-9"
+    },
+    {
+      "name": "frozen_v6_assert_L382",
+      "category": "frozen_v6_threshold",
+      "threshold": "woodbury_vs_fresh_err < 1e-11",
+      "actual": true,
+      "passed": true,
+      "detail": "Woodbury vs fresh mismatch: 0.0"
+    },
+    {
+      "name": "frozen_v6_assert_L389",
+      "category": "frozen_v6_threshold",
+      "threshold": "res1.selected_nodes == res10.selected_nodes",
+      "actual": true,
+      "passed": true,
+      "detail": "Batch selection not scale-invariant: [63, 460, 127, 392, 469, 295, 323, 156] vs [63, 460, 127, 392, 469, 295, 323, 156]"
+    },
+    {
+      "name": "frozen_v6_assert_L505",
+      "category": "frozen_v6_threshold",
+      "threshold": "tail_metrics[\"sgs\"][\"neighbor_rho_rel_err\"] < 0.05",
+      "actual": true,
+      "passed": true,
+      "detail": "SGS-2 neighbor rho rel err too high: {'neighbor_rho_rel_err': 0.003380873903504386, 'neighbor_cond_var_rel_err': 0.0004975953454067765}"
+    },
+    {
+      "name": "frozen_v6_assert_L508",
+      "category": "frozen_v6_threshold",
+      "threshold": "tail_metrics[\"sgs\"][\"neighbor_cond_var_rel_err\"] < 0.05",
+      "actual": true,
+      "passed": true,
+      "detail": "SGS-2 neighbor cond var rel err too high: {'neighbor_rho_rel_err': 0.003380873903504386, 'neighbor_cond_var_rel_err': 0.0004975953454067765}"
+    },
+    {
+      "name": "frozen_v6_assert_L511",
+      "category": "frozen_v6_threshold",
+      "threshold": "tail_metrics[\"chebyshev\"][\"neighbor_rho_rel_err\"] < 0.20",
+      "actual": true,
+      "passed": true,
+      "detail": "Chebyshev-2 neighbor rho rel err too high: {'neighbor_rho_rel_err': 0.10109110273155049, 'neighbor_cond_var_rel_err': 0.10885981252824756}"
+    },
+    {
+      "name": "frozen_v6_assert_L514",
+      "category": "frozen_v6_threshold",
+      "threshold": "tail_metrics[\"sgs\"][\"neighbor_rho_rel_err\"] < 0.1 * tail_metrics[\"diagonal\"][\"neighbor_rho_rel_err\"]",
+      "actual": true,
+      "passed": true,
+      "detail": "SGS-2 must drastically outperform diagonal white-noise tail on neighbor correlation"
+    },
+    {
+      "name": "frozen_v6_assert_L539",
+      "category": "frozen_v6_threshold",
+      "threshold": "adj_pairs_sgs <= max(adj_pairs_ex, 1)",
+      "actual": true,
+      "passed": true,
+      "detail": "Unexpected neighbor clustering in SGS-2 batch: sgs=0 vs exact=0"
+    },
+    {
+      "name": "frozen_v6_assert_L542",
+      "category": "frozen_v6_threshold",
+      "threshold": "exact_overlap >= 7",
+      "actual": true,
+      "passed": true,
+      "detail": "SGS-2 batch diverged from exact GP: overlap=8/8"
+    },
+    {
+      "name": "frozen_v6_assert_L595",
+      "category": "frozen_v6_threshold",
+      "threshold": "kg_pair1 > kg_a1 + kg_b1 + 0.05",
+      "actual": true,
+      "passed": true,
+      "detail": "Pair 1 not supermodular: KG(a1,b1)=0.2195 vs KG(a1)+KG(b1)=0.0322"
+    },
+    {
+      "name": "frozen_v6_assert_L598",
+      "category": "frozen_v6_threshold",
+      "threshold": "kg_pair2 > kg_a2 + kg_b2 + 0.05",
+      "actual": true,
+      "passed": true,
+      "detail": "Pair 2 not supermodular: KG(a2,b2)=0.2126 vs KG(a2)+KG(b2)=0.0291"
+    },
+    {
+      "name": "frozen_v6_assert_L612",
+      "category": "frozen_v6_threshold",
+      "threshold": "res_syn.final_kg_in >= res_syn.greedy_kg_in",
+      "actual": true,
+      "passed": true,
+      "detail": "Final in-sample KG < greedy"
+    },
+    {
+      "name": "frozen_v6_assert_L613",
+      "category": "frozen_v6_threshold",
+      "threshold": "res_syn.final_kg_oos >= res_syn.greedy_kg_oos",
+      "actual": true,
+      "passed": true,
+      "detail": "Final OOS KG < greedy"
+    },
+    {
+      "name": "frozen_v6_assert_L614",
+      "category": "frozen_v6_threshold",
+      "threshold": "v61_kg_oos >= celf_kg_oos - 1e-6",
+      "actual": true,
+      "passed": true,
+      "detail": "v6.1 (0.1187) underperformed fragile CELF (0.1187)"
+    },
+    {
+      "name": "frozen_v6_assert_L644",
+      "category": "frozen_v6_threshold",
+      "threshold": "{0, 1}.issubset(set(res_syn2.selected_cand_indices))",
+      "actual": true,
+      "passed": true,
+      "detail": "v6.1 missed synergistic pair (0,1): got [0, 1, 2, 3]"
+    },
+    {
+      "name": "frozen_v6_assert_L647",
+      "category": "frozen_v6_threshold",
+      "threshold": "{2, 3}.issubset(set(res_syn2.selected_cand_indices))",
+      "actual": true,
+      "passed": true,
+      "detail": "v6.1 missed synergistic pair (2,3): got [0, 1, 2, 3]"
+    },
+    {
+      "name": "frozen_v6_assert_L650",
+      "category": "frozen_v6_threshold",
+      "threshold": "v61_oos2 > celf_oos2 + 0.05",
+      "actual": true,
+      "passed": true,
+      "detail": "Expected v6.1 (0.5877) to beat fragile CELF (0.3727) on bimodal synergy"
+    },
+    {
+      "name": "frozen_v6_assert_L656",
+      "category": "frozen_v6_threshold",
+      "threshold": "res_syn2.final_kg_in >= res_syn2.greedy_kg_in",
+      "actual": true,
+      "passed": true,
+      "detail": "res_syn2.final_kg_in >= res_syn2.greedy_kg_in"
+    },
+    {
+      "name": "frozen_v6_assert_L657",
+      "category": "frozen_v6_threshold",
+      "threshold": "res_syn2.final_kg_oos >= res_syn2.greedy_kg_oos",
+      "actual": true,
+      "passed": true,
+      "detail": "res_syn2.final_kg_oos >= res_syn2.greedy_kg_oos"
+    },
+    {
+      "name": "frozen_v6_assert_L692",
+      "category": "frozen_v6_threshold",
+      "threshold": "total_time < 20.0",
+      "actual": true,
+      "passed": true,
+      "detail": "Benchmark exceeded 20s limit: 6.94s"
+    }
+  ],
+  "original_baseline_audit": {
+    "repo": "batched-network-search",
+    "original_problem_alignment": {
+      "problem": "Batched search on lines, manifolds and networks",
+      "primary_loss": "Simple Regret (max f_true - max_visited f_true)",
+      "secondary_loss": "Rec Regret (max f_true - f_true(argmax mu_T))",
+      "closed_loop": {
+        "graph": "grid_12x12",
+        "n": 144,
+        "q": 4,
+        "rounds": 4,
+        "sigma": 0.25,
+        "seeds": [
+          0,
+          1,
+          2
+        ]
+      },
+      "q8_synergy": {
+        "graph": "grid_10x10",
+        "n": 100,
+        "q": 8,
+        "sigma": 0.7,
+        "seeds": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    "comparisons": {
+      "closed_loop_q4_4rounds": {
+        "v6_1": {
+          "n_ok": 3,
+          "simple_regret": 0.429945,
+          "rec_regret": 0.612558,
+          "time_s": 0.160393,
+          "errors": []
+        },
+        "v5_1": {
+          "n_ok": 3,
+          "simple_regret": 0.342458,
+          "rec_regret": 0.541204,
+          "time_s": 0.090494,
+          "errors": []
+        },
+        "kb_ucb": {
+          "n_ok": 3,
+          "simple_regret": 0.793045,
+          "rec_regret": 0.793045,
+          "time_s": 0.001238,
+          "errors": []
+        },
+        "random": {
+          "n_ok": 3,
+          "simple_regret": 0.877644,
+          "rec_regret": 1.0044,
+          "time_s": 0.000672,
+          "errors": []
+        }
+      },
+      "single_round_q8_synergy": {
+        "v6_1": {
+          "n_ok": 3,
+          "oos_kg": 0.810806,
+          "time_s": 0.048073,
+          "errors": []
+        },
+        "v5_1": {
+          "n_ok": 3,
+          "oos_kg": 0.816442,
+          "time_s": 0.018239,
+          "errors": []
+        },
+        "greedy_kg": {
+          "n_ok": 3,
+          "oos_kg": 0.748634,
+          "time_s": 0.001568,
+          "errors": []
+        }
+      }
+    },
+    "checks": [
+      {
+        "name": "v6_exports",
+        "category": "setup",
+        "threshold": "4 exports",
+        "actual": true,
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "name": "v5_exports",
+        "category": "setup",
+        "threshold": "4 exports",
+        "actual": true,
+        "passed": true,
+        "detail": "ok"
+      },
+      {
+        "name": "cl_v6_vs_random_sr",
+        "category": "original_problem",
+        "threshold": "v6_1 simple_regret<=random",
+        "actual": {
+          "v6_1": 0.429945,
+          "random": 0.877644
+        },
+        "passed": true,
+        "detail": "v6_1=0.4299 vs random=0.8776"
+      },
+      {
+        "name": "cl_v6_vs_v5_sr",
+        "category": "head_to_head",
+        "threshold": "v6_1 simple_regret<=v5_1",
+        "actual": {
+          "v6_1": 0.429945,
+          "v5_1": 0.342458
+        },
+        "passed": false,
+        "detail": "v6_1=0.4299 vs v5_1=0.3425"
+      },
+      {
+        "name": "cl_v6_vs_kb_ucb_sr",
+        "category": "strong_baseline",
+        "threshold": "v6_1 simple_regret<=kb_ucb",
+        "actual": {
+          "v6_1": 0.429945,
+          "kb_ucb": 0.793045
+        },
+        "passed": true,
+        "detail": "v6_1=0.4299 vs kb_ucb=0.7930"
+      },
+      {
+        "name": "cl_v6_vs_v5_rec",
+        "category": "original_problem",
+        "threshold": "v6_1 rec_regret<=v5_1",
+        "actual": {
+          "v6_1": 0.612558,
+          "v5_1": 0.541204
+        },
+        "passed": false,
+        "detail": "v6_1=0.6126 vs v5_1=0.5412"
+      },
+      {
+        "name": "cl_v6_vs_v5_time",
+        "category": "runtime",
+        "threshold": "v6_1 time_s<=v5_1",
+        "actual": {
+          "v6_1": 0.160393,
+          "v5_1": 0.090494
+        },
+        "passed": false,
+        "detail": "v6_1=0.1604 vs v5_1=0.0905"
+      },
+      {
+        "name": "q8_v6_vs_greedy_kg",
+        "category": "strong_baseline",
+        "threshold": "v6_1 oos_kg>=greedy_kg",
+        "actual": {
+          "v6_1": 0.810806,
+          "greedy_kg": 0.748634
+        },
+        "passed": true,
+        "detail": "v6_1=0.8108 vs greedy_kg=0.7486"
+      },
+      {
+        "name": "q8_v6_vs_v5_kg",
+        "category": "head_to_head",
+        "threshold": "v6_1 oos_kg>=0.95*v5_1",
+        "actual": {
+          "v6_1": 0.810806,
+          "v5_1": 0.816442
+        },
+        "passed": true,
+        "detail": "v6_1=0.8108 vs v5_1=0.8164"
+      },
+      {
+        "name": "q8_v6_vs_v5_time",
+        "category": "runtime",
+        "threshold": "v6_1 time_s<=v5_1",
+        "actual": {
+          "v6_1": 0.048073,
+          "v5_1": 0.018239
+        },
+        "passed": false,
+        "detail": "v6_1=0.0481 vs v5_1=0.0182"
+      },
+      {
+        "name": "runtime_budget",
+        "category": "runtime",
+        "threshold": "<10s",
+        "actual": 0.976792,
+        "passed": true,
+        "detail": "0.977s"
+      }
+    ],
+    "summary": {
+      "passed": 7,
+      "total": 11,
+      "failed": [
+        "cl_v6_vs_v5_sr",
+        "cl_v6_vs_v5_rec",
+        "cl_v6_vs_v5_time",
+        "q8_v6_vs_v5_time"
+      ]
+    },
+    "elapsed_s": 0.976792
+  },
+  "verification_summary": {
+    "frozen_v6_passed": 52,
+    "frozen_v6_failed": 0,
+    "frozen_v6_total": 52,
+    "audit_passed": 7,
+    "audit_failed": 4,
+    "audit_total": 11,
+    "original_problem_aligned": null,
+    "frozen_v6_failed_names": [],
+    "audit_failed_names": [
+      "cl_v6_vs_v5_sr",
+      "cl_v6_vs_v5_rec",
+      "cl_v6_vs_v5_time",
+      "q8_v6_vs_v5_time"
+    ]
+  }
+}
